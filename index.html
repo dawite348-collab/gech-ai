@@ -5,13 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GECH AI</title>
 <style>
-body{margin:0;background:#101827;color:white;font-family:Arial;text-align:center}
-header{background:#17243a;padding:25px}
-h1{color:#55d6ff}
-main{max-width:700px;margin:30px auto;padding:15px}
-.tool{background:#1c2b42;padding:20px;margin:10px;border-radius:12px}
-textarea{width:95%;padding:12px}
-button{padding:12px 25px;background:#16b9df;border:0;border-radius:8px}
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
+header{background:#17243a;text-align:center;padding:25px}
+h1{color:#55d6ff;margin:5px}
+main{max-width:750px;margin:25px auto;padding:15px}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tool{background:#1c2b42;padding:18px;border-radius:12px;text-align:center}
+.chat{background:#1c2b42;padding:20px;border-radius:12px;margin-top:20px}
+textarea{width:100%;padding:14px;border-radius:8px;resize:vertical}
+button{background:#16b9df;border:0;padding:12px 22px;border-radius:8px;cursor:pointer;margin-top:10px}
+#answer{background:#263b56;padding:15px;border-radius:8px;white-space:pre-wrap;min-height:55px}
+footer{text-align:center;color:#aaa;padding:20px}
+@media(max-width:500px){.tools{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -19,66 +25,60 @@ button{padding:12px 25px;background:#16b9df;border:0;border-radius:8px}
 <h1>GECH AI</h1>
 <p>Your Smart Learning Assistant</p>
 </header>
+
 <main>
-<h2>Welcome to GECH AI</h2>
+<h2>Welcome to GECH AI 👋</h2>
+<p>Learn, write, translate and study in one place.</p>
+
+<div class="tools">
 <div class="tool">💬 AI Chat</div>
 <div class="tool">✍️ Writing Assistant</div>
-<div class="tool">🌍 English ↔ Amharic Translator</div>
+<div class="tool">🌍 English ↔ Amharic</div>
 <div class="tool">📚 Study Assistant</div>
-<h2>Ask GECH AI</h2>
-<textarea id="question" rows="4" placeholder="Write your question..."></textarea>
-<br><br>
+</div>
+
+<div class="chat">
+<h2>💬 Ask GECH AI</h2>
+<textarea id="question" rows="4"
+placeholder="Write your question here..."></textarea>
 <button onclick="sendMessage()">Send</button>
-<p id="answer">Your answer will appear here.</p>
+<button onclick="clearChat()">Clear</button>
+<h3>GECH AI Response:</h3>
+<p id="answer">Hello! Welcome to GECH AI.</p>
+</div>
 </main>
+
+<footer>
+<p>GECH AI © 2026</p>
+<p>Demo version — AI service is not connected yet.</p>
+</footer>
+
 <script>
 function sendMessage(){
-let q=document.getElementById("question").value.trim();
-document.getElementById("answer").innerText=q?
-"Your question: "+q+"\n\nGECH AI demo: AI service is not connected yet.":
-"Please write a question first.";
+ const q=document.getElementById("question").value.trim();
+ const answer=document.getElementById("answer");
+
+ if(!q){
+   answer.innerText="Please write a question first.";
+   return;
+ }
+
+ const lower=q.toLowerCase();
+
+ if(lower.includes("hello") || lower.includes("ሰላም")){
+   answer.innerText="Hello! Welcome to GECH AI. How can I help you?";
+ }else if(lower.includes("who are you") || lower.includes("ማን ነህ")){
+   answer.innerText="I am GECH AI, your learning assistant demo.";
+ }else if(lower.includes("help") || lower.includes("እርዳታ")){
+   answer.innerText="I can help with learning, writing and translation demonstrations.";
+ }else{
+   answer.innerText="Thank you for your question!\n\nGECH AI Demo: A real AI service is not connected yet, so I cannot generate an intelligent answer.";
+ }
 }
-</script>
-</body>
-</html><!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GECH AI</title>
-<style>
-body{margin:0;background:#101827;color:white;font-family:Arial;text-align:center}
-header{background:#17243a;padding:25px}
-h1{color:#55d6ff}
-main{max-width:700px;margin:30px auto;padding:15px}
-.tool{background:#1c2b42;padding:20px;margin:10px;border-radius:12px}
-textarea{width:95%;padding:12px}
-button{padding:12px 25px;background:#16b9df;border:0;border-radius:8px}
-</style>
-</head>
-<body>
-<header>
-<h1>GECH AI</h1>
-<p>Your Smart Learning Assistant</p>
-</header>
-<main>
-<h2>Welcome to GECH AI</h2>
-<div class="tool">💬 AI Chat</div>
-<div class="tool">✍️ Writing Assistant</div>
-<div class="tool">🌍 English ↔ Amharic Translator</div>
-<div class="tool">📚 Study Assistant</div>
-<h2>Ask GECH AI</h2>
-<textarea id="question" rows="4" placeholder="Write your question..."></textarea>
-<br><br>
-<button onclick="sendMessage()">Send</button>
-<p id="answer">Your answer will appear here.</p>
-</main>
-<script>
-function sendMessage(){
-let q=document.getElementById("question").value.trim();
-document.getElementById("answer").innerText=q?
-"Your question: "+q+"\n\nGECH AI demo: AI service is not connected yet.":
-"Please write a question first.";
+
+function clearChat(){
+ document.getElementById("question").value="";
+ document.getElementById("answer").innerText="Hello! Welcome to GECH AI.";
 }
 </script>
 </body>
